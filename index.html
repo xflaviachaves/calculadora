@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora</title>
 
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .calculadora {
+        background: #222;
+        padding: 20px;
+        border-radius: 10px;
+        width: 250px;
+    }
+
+    .display {
+        background: #000;
+        color: #0f0;
+        font-size: 24px;
+        padding: 10px;
+        text-align: right;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+
+    /* LISTA DE BOTÕES */
+    .botoes ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+    }
+
+    .botoes li {
+        background: #444;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* COMBINADORES CSS */
+    .botoes ul > li:hover {
+        background: #666;
+    }
+
+    .botoes li.operador {
+        background: orange;
+    }
+
+    .botoes li.igual {
+        background: green;
+    }
+
+    .botoes li.limpar {
+        background: red;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+    <div class="display" id="display">0</div>
+
+    <div class="botoes">
+        <ul>
+            <li class="limpar" onclick="limpar()">C</li>
+            <li class="operador" onclick="add('/')">/</li>
+            <li class="operador" onclick="add('*')">*</li>
+            <li class="operador" onclick="add('-')">-</li>
+
+            <li onclick="add('7')">7</li>
+            <li onclick="add('8')">8</li>
+            <li onclick="add('9')">9</li>
+            <li class="operador" onclick="add('+')">+</li>
+
+            <li onclick="add('4')">4</li>
+            <li onclick="add('5')">5</li>
+            <li onclick="add('6')">6</li>
+            <li class="igual" onclick="calcular()">=</li>
+
+            <li onclick="add('1')">1</li>
+            <li onclick="add('2')">2</li>
+            <li onclick="add('3')">3</li>
+            <li onclick="add('0')">0</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    let valor = '';
+
+    function add(num) {
+        valor += num;
+        document.getElementById('display').innerText = valor;
+    }
+
+    function limpar() {
+        valor = '';
+        document.getElementById('display').innerText = '0';
+    }
+
+    function calcular() {
+        try {
+            valor = eval(valor).toString();
+            document.getElementById('display').innerText = valor;
+        } catch {
+            document.getElementById('display').innerText = 'Erro';
+        }
+    }
+</script>
+
+</body>
+</html>
